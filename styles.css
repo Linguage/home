@@ -24,7 +24,9 @@
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --control-filter: blur(14px) saturate(.9);
   --glass-filter: blur(24px) saturate(.85);
-  --scene-wash: transparent;
+  --scene-wash: radial-gradient(ellipse at 72% 47%, transparent 28%, #0f0a0829 100%);
+  --action-paper: #f1dfc9;
+  --action-ink: #352a22;
   --card-ink: var(--ink);
   --dock-height: 60px;
   --ease-settle: cubic-bezier(.22, 1, .36, 1);
@@ -42,6 +44,9 @@
   --ink: #392f29;
   --muted: #51453c;
   --accent: #884b3d;
+  --scene-wash: linear-gradient(125deg, #ffebbe13, transparent 56%);
+  --action-paper: #754135;
+  --action-ink: #fff6e9;
   --newsletter-paper: #f5eddf;
   --newsletter-ink: #392f29;
   --newsletter-mark: #884b3d;
@@ -49,7 +54,9 @@
 :root[data-palette="dusk"] {
   --surface: #352e2a;
   --surface-raised: #463a34;
-  --workshop-paper: #59483f;
+  --workshop-paper: #48382f;
+  --action-paper: #f4d7b6;
+  --scene-wash: radial-gradient(ellipse at 70% 25%, #ffbf8010, transparent 42%, #31180e18);
   --ink: #f0e3d2;
   --muted: #d6c5b3;
   --accent: #e3ab90;

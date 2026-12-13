@@ -16,12 +16,14 @@ function selectTab(tab, focus = false) {
   if (focus) tab.focus({ preventScroll: true });
 }
 function openDrawer(tab = tabs[1]) {
+  root.setAttribute('data-rosetta-open', '');
   drawer.inert = false;
   drawer.setAttribute('data-open', '');
   trigger.setAttribute('aria-expanded', 'true');
   selectTab(tab);
 }
 function closeDrawer({ focus = true } = {}) {
+  root.removeAttribute('data-rosetta-open');
   drawer.inert = true;
   drawer.removeAttribute('data-open');
   trigger.setAttribute('aria-expanded', 'false');

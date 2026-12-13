@@ -121,7 +121,7 @@
       this.syncStage = syncStage;
       compact.addEventListener('change', () => { collapseShelf(); syncStage(); restoreShelf(); update(); });
       new MutationObserver(syncStage).observe(root, { attributes: true, attributeFilter: ['data-view-mode', 'data-rss-site'] });
-      const pictures = { hinbox: 'hinbox.svg', science: 'whats-old.svg', notion: 'notion.svg', bearblog: 'bearblog.svg' };
+      const pictures = { hinbox: 'hinbox.svg', notion: 'notion.svg', bearblog: 'bearblog.svg' };
       const select = group => {
         if (!sites[group]) group = 'home';
         clear(); root.dataset.homeSite = group; root.removeAttribute('data-home-cover');

@@ -15,7 +15,7 @@
   }
   const channel = 'dsh-linguista-browser';
   let connected = false;
-  let preferences = { browser: 'plugin', theme: 'auto' };
+  let preferences = { browser: 'plugin', theme: 'light' };
   let stoneButton;
   let query = '', scope = 'all';
   function reportLayout() {
@@ -63,12 +63,19 @@
     if (connected) send('palette', { palette: document.documentElement.dataset.palette });
   }
   function configure(value) {
+    const switchingTheme = connected && stoneButton && value?.theme !== preferences.theme;
     if (value && typeof value === 'object') preferences = value;
     createActions();
     const themeButton = document.querySelector('#workbench-theme');
     if (themeButton) themeButton.hidden = true;
-    window.dispatchEvent(new CustomEvent('linguista-theme-choice', { detail: preferences.theme }));
-    reportPalette();
+    const applyTheme = () => {
+      window.dispatchEvent(new CustomEvent('linguista-theme-choice', { detail: preferences.theme }));
+      reportPalette();
+    };
+    // Crossfade the reading frame only, leaving the host and the moving switch live.
+    if (switchingTheme && document.startViewTransition && !document.hidden && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.startViewTransition(applyTheme);
+    } else applyTheme();
     prepareLinks(document);
   }
   const send = (type, fields = {}) => window.parent.postMessage({ channel, type, ...fields }, location.origin === 'null' ? '*' : location.origin);
@@ -78,7 +85,11 @@
       const message = event.data;
       if (message.type === 'connect') { connected = true; configure(message.settings); publishSearch(); reportLayout(); }
       if (!connected) return;
-      if (message.type === 'state') stoneButton.setAttribute('aria-expanded', String(message.expanded));
+      if (message.type === 'state' && Number.isFinite(message.width)) {
+        stoneButton.setAttribute('aria-expanded', String(message.expanded));
+        document.documentElement.style.setProperty('--rosetta-width', message.width + 'px');
+        document.documentElement.toggleAttribute('data-rosetta-open', message.expanded);
+      }
       if (message.type === 'settings') configure(message.settings);
       if (message.type === 'focus-stone') stoneButton.focus({ preventScroll: true });
       if (message.type === 'search') {
