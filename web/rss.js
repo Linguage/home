@@ -14,7 +14,6 @@ let feeds = [], activeSite = 'home', mode = 'home', activeArticle = null;
 let articleRequest;
 let readingAI;
 if (getArticle) {
-  root.dataset.instantReader = 'true';
   void import('./reader-ai.js' + new URL(import.meta.url).search).then(({ connectReadingAI }) => {
     readingAI = connectReadingAI({ snapshot: () => activeArticle && ({
       title: activeArticle.title, url: activeArticle.url, edition: $('rss-reading-label').textContent,

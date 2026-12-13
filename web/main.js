@@ -125,11 +125,6 @@ const sites = {
     "title": "Hinbox",
     "href": "https://linguista.cn/hinbox/",
     "description": "用收件箱整理文章、研究笔记、访谈和演讲。"
-  },
-  "science": {
-    "title": "what's old",
-    "href": "https://linguista.cn/sci-notes/",
-    "description": "记录我在科学技术领域的学习和实践。"
   }
 };
 // sync:sites:end
@@ -365,78 +360,6 @@ const cardGroups = {
     "shortMeta": "长文与研究"
   }
 ]),
-  science: moduleItems('science', [
-  {
-    "id": "reports",
-    "title": "调研",
-    "href": "https://linguista.cn/sci-notes/articles/?category=%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A",
-    "meta": "长篇综述与调研报告",
-    "icon": "science-reports",
-    "palette": [
-      "#c9d8e5",
-      "#28465b",
-      "#88a9c0"
-    ],
-    "motif": "lines",
-    "shortMeta": "综述与报告"
-  },
-  {
-    "id": "dynamics",
-    "title": "动力系统",
-    "href": "https://linguista.cn/sci-notes/articles/?category=%E5%8A%A8%E5%8A%9B%E7%B3%BB%E7%BB%9F",
-    "meta": "动力系统的学习和实践",
-    "icon": "science-dynamics",
-    "palette": [
-      "#325859",
-      "#f3edd7",
-      "#8fb6ae"
-    ],
-    "motif": "arch",
-    "shortMeta": "学习与实践"
-  },
-  {
-    "id": "engineering",
-    "title": "工程设计",
-    "href": "https://linguista.cn/sci-notes/articles/?category=%E5%B7%A5%E7%A8%8B%E8%AE%BE%E8%AE%A1",
-    "meta": "工程设计的学习和实践",
-    "icon": "science-engineering",
-    "palette": [
-      "#d9bf92",
-      "#4f3d2a",
-      "#af8856"
-    ],
-    "motif": "grid",
-    "shortMeta": "学习与实践"
-  },
-  {
-    "id": "algorithms",
-    "title": "算法理论",
-    "href": "https://linguista.cn/sci-notes/articles/?category=%E7%AE%97%E6%B3%95%E7%90%86%E8%AE%BA",
-    "meta": "算法理论的学习和实践",
-    "icon": "science-algorithms",
-    "palette": [
-      "#534f76",
-      "#f0e8fa",
-      "#b5acd8"
-    ],
-    "motif": "diagonal",
-    "shortMeta": "学习与实践"
-  },
-  {
-    "id": "status",
-    "title": "随手记",
-    "href": "https://linguista.cn/sci-notes/status/",
-    "meta": "随手记录与更新",
-    "icon": "science-status",
-    "palette": [
-      "#e0c4bd",
-      "#653f42",
-      "#bc8b87"
-    ],
-    "motif": "lines",
-    "shortMeta": "日常记录"
-  }
-]),
 };
 const shelfLinks = {};
 // sync:modules:end
@@ -472,7 +395,6 @@ const coverCollections = {
   library: { colors: [['#274c78', '#f4df9c'], ['#3c5550', '#f2e2bc'], ['#573e46', '#f8e5ce']] },
   alpaca: { colors: [['#52634b', '#f1e6c5'], ['#d4c6a0', '#3f4b36'], ['#b8d1bf', '#25483e']] },
   hinbox: { colors: [['#733d48', '#f6dfba'], ['#e6daca', '#6a3d3c'], ['#8a4437', '#fff0c3']] },
-  science: { colors: [['#334751', '#d6e4d0'], ['#cfdddf', '#254554'], ['#e2b86b', '#442b27']] },
 };
 function coverDesign(item, group) {
   const source = item.cover || item;
@@ -483,7 +405,6 @@ function coverDesign(item, group) {
     './assets/linguista/labs-icon.svg': './assets/linguista/workshop-mark.svg',
     './assets/linguista/hinbox.svg': './assets/linguista/dock-hinbox.svg',
     './assets/linguista/person-entry-face.svg': './assets/linguista/dock-library.svg',
-    './assets/linguista/whats-old-favicon.svg': './assets/linguista/dock-whats-old.svg',
   };
   const image = source.image || item.coverImage;
   return { source, background, ink, accent, image: transparentIcons[image] || image };
@@ -492,7 +413,7 @@ function applyReadingCover(card, item, group) {
   const { source, background, ink, accent, image } = coverDesign(item, group);
   card.classList.add('reading-card');
   card.dataset.coverKind = item.isModule ? 'module' : 'article';
-  card.dataset.material = item.isModule ? ({ home:'newspaper', alpaca:'notebook', library:'book', hinbox:'postcard', science:'journal' }[group] || group) : '';
+  card.dataset.material = item.isModule ? ({ home:'newspaper', alpaca:'notebook', library:'book', hinbox:'postcard' }[group] || group) : '';
   card.style.setProperty('--module-cover', item.isModule && group !== 'notion' ? `url("./assets/module-covers/${card.dataset.material}.svg")` : 'none');
   card.style.setProperty('--module-cover-landscape', item.isModule && group !== 'notion' ? `url("./assets/module-covers/${card.dataset.material}-landscape.svg")` : 'none');
   card.dataset.motif = item.motif || '';
@@ -503,17 +424,17 @@ function applyReadingCover(card, item, group) {
   card.style.setProperty('--reading-image', image ? `url("${image}")` : 'none');
 }
 featuredItems.forEach((item, index) => {
-  const group = { AlpacaNotes: 'alpaca', Library: 'library', Hinbox: 'hinbox' }[item.site] || 'science';
+  const group = { AlpacaNotes: 'alpaca', Library: 'library', Hinbox: 'hinbox' }[item.site] || 'home';
   const card = slideSources[index].querySelector('.feature-card');
   applyReadingCover(card, item, group);
   card.style.setProperty('--cover-bg', 'var(--workshop-paper)');
   card.style.setProperty('--cover-ink', 'var(--ink)');
   card.style.setProperty('--cover-accent', 'var(--accent)');
 });
-['workshop', 'bookmarks', 'about', 'science'].forEach(id => {
+['workshop', 'bookmarks', 'about'].forEach(id => {
   const panel = document.querySelector(`#${id}`);
   const image = panel.querySelector('.panel-photo, .site-art img');
-  applyReadingCover(panel, cardGroups.home.find(item => item.panel === id) || { key: id, image: image.getAttribute('src'), imageStyle: 'icon' }, id === 'science' ? 'science' : 'home');
+  applyReadingCover(panel, cardGroups.home.find(item => item.panel === id) || { key: id, image: image.getAttribute('src'), imageStyle: 'icon' }, 'home');
 });
 function miniCover(item, group) {
   const { source, background, ink, accent, image: imageSource } = coverDesign(item, group);

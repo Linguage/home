@@ -40,15 +40,7 @@ export function connectReadingAI({ snapshot }) {
   let ready = false, globalEntry = false, enabled = true;
   let selection = '';
   let lastSelection = false;
-  let trayWidth = 0;
   const send = (type, fields) => window.parent.postMessage({ channel, type, ...fields }, origin === 'null' ? '*' : origin);
-
-  function fitArticle() {
-    const alongside = trayWidth > 0 && reader.clientWidth - trayWidth >= 320;
-    root.toggleAttribute('data-reader-companion', alongside);
-    if (alongside) root.style.setProperty('--reader-companion-width', `${trayWidth}px`);
-    else root.style.removeProperty('--reader-companion-width');
-  }
 
   function reportLayout() {
     if (!ready || reader.hidden) return;
@@ -59,7 +51,6 @@ export function connectReadingAI({ snapshot }) {
       palette: Object.fromEntries(['surface', 'surface-raised', 'ink', 'muted', 'line', 'accent-soft'].map(name => [name, colors.getPropertyValue(`--${name}`).trim()])),
       theme: root.dataset.theme === 'light' ? 'light' : 'dark',
     });
-    fitArticle();
   }
 
   const layoutObserver = new ResizeObserver(reportLayout);
@@ -109,10 +100,6 @@ export function connectReadingAI({ snapshot }) {
   window.addEventListener('message', event => {
     if (event.source !== window.parent || event.origin !== origin || event.data?.channel !== channel) return;
     if (event.data.type === 'connect') { ready = true; globalEntry = event.data.global === true; enabled = event.data.enabled !== false; open.hidden = globalEntry || !enabled; updateSelection(); reportLayout(); }
-    if (event.data.type === 'tray') {
-      trayWidth = Number.isFinite(event.data.width) ? Math.max(0, event.data.width) : 0;
-      fitArticle();
-    }
     if (event.data.type === 'prepare' && (event.data.task === 'chat' || skills.some(skill => skill.task === event.data.task))) request(event.data.task);
     if (event.data.type === 'focus-reader' && !document.getElementById('rss-reader').hidden) open.focus({ preventScroll: true });
   });
@@ -121,8 +108,6 @@ export function connectReadingAI({ snapshot }) {
     clearSelection,
     reset() {
       clearSelection();
-      trayWidth = 0;
-      fitArticle();
       if (ready) send('reset');
     },
   };

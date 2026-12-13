@@ -28,13 +28,6 @@
     "description": "文章 · 访谈 · 阅读摘录"
   },
   {
-    "id": "science",
-    "title": "what’s old",
-    "url": "https://linguista.cn/sci-notes/rss.xml",
-    "home": "https://linguista.cn/sci-notes/",
-    "description": "科学 · 技术 · 实践"
-  },
-  {
     "id": "notion",
     "title": "Notion",
     "url": null,

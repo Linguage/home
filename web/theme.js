@@ -76,7 +76,9 @@
       button.addEventListener('click', () => {
         choice = modes[(modes.indexOf(choice) + 1) % modes.length];
         try { localStorage.setItem(key, choice); } catch {}
-        sync();
+        if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          document.startViewTransition(sync);
+        } else sync();
       });
     }
     sync();

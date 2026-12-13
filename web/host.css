@@ -1,5 +1,3 @@
-/* Layout for the two added platforms; Home's original color rules are untouched. */
-.dock-apps { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .dock-notion-mark::before {
   content: ''; width: 26px; height: 28px; background: currentColor;
   mask: url('./assets/platforms/notion.svg') center / contain no-repeat;
@@ -17,7 +15,7 @@
 /* Host search lives in Rosetta; the standalone website keeps its own search. */
 [data-plugin-host] #search-dialog.home-search { display: none !important; }
 [data-plugin-host] .workbench-controls { top: 12px; right: 16px; gap: 6px; }
-[data-plugin-host] .linguista-host-action { width: 40px; height: 40px; padding: 4px; border-radius: 6px; }
+[data-plugin-host] .linguista-host-action { width: 40px; height: 40px; padding: 4px; border-radius: 12px; }
 [data-plugin-host] .linguista-host-action img { width: 32px; height: 32px; object-fit: contain; }
 @media(max-width:900px) {
   [data-plugin-host] .home-mobile-header { height: 68px; padding: 15px 14px 0; }
@@ -27,6 +25,5 @@
   [data-plugin-host] .linguista-host-action { width: 34px; }
 }
 
-@media(min-width:901px) { [data-plugin-host][data-instant-reader] .rss-stage { padding-top: var(--linguista-reader-top, 68px); } }
 @media(max-width:900px) { [data-plugin-host][data-view-mode="rss"] .feature { inset: var(--linguista-reader-top, 68px) 0 0; height: calc(100% - var(--linguista-reader-top, 68px)); } }
 @media(max-width:360px) { [data-plugin-host] #home-site-name { max-width: calc(100% - 165px); } }
